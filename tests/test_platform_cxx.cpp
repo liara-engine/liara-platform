@@ -32,8 +32,9 @@ TEST_CASE("liara_platform_abi_version - agrees with the contract it was built ag
     CHECK(std::string_view(liara_platform_info()->abi_version_str) == LIARA_ABI_VERSION_STR);
 }
 
-TEST_CASE("liara_platform_abi_version - is accepted by the negotiation rule") {
-    const liara_version_compat_t compat = liara_abi_is_compatible(liara_platform_abi_version());
+TEST_CASE("liara_platform_info - is accepted by the negotiation rule") {
+    const liara_module_info_t* info = liara_platform_info();
+    const liara_version_compat_t compat = liara_abi_is_compatible(info->abi_version, info->abi_prerelease);
     CHECK((compat == LIARA_VERSION_COMPAT_EXACT || compat == LIARA_VERSION_COMPAT_COMPATIBLE));
 }
 

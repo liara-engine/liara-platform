@@ -6,13 +6,13 @@
     "name": "Liara Engine Platform",
     "description": "Window, input devices, OS signals and timing for the Liara Engine.",
     "repo": "liara-platform",
-    "latest": "0.0.0"
+    "latest": "0.1.0"
   },
   "versions": {
     "dev": "dev",
-    "0.0.0": {
-      "abi": "0.2.1",
-      "note": "Skeleton: the module reports itself and nothing else"
+    "0.1.0": {
+      "abi": "0.3.0",
+      "note": "Window, lifecycle, shutdown and time"
     }
   }
 }

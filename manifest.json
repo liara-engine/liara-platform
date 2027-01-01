@@ -10,9 +10,9 @@
   },
   "versions": {
     "dev": "dev",
-    "0.0.0": {
-      "abi": "0.2.1",
-      "note": "Skeleton: the module reports itself and nothing else"
+    "0.1.0": {
+      "abi": "0.3.0",
+      "note": "Window, lifecycle, shutdown and time"
     }
   }
 }

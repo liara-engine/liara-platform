@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/liara-engine/liara-platform/compare/v0.1.0...v0.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* ship SDL3.dll in the shared archive for Windows ([#11](https://github.com/liara-engine/liara-platform/issues/11)) ([4720f4c](https://github.com/liara-engine/liara-platform/commit/4720f4cff76fa07b005617420d0dd6b9fa228706))
+
 ## 0.1.0 (2027-01-01)
 
 

@@ -13,6 +13,10 @@
     "0.1.0": {
       "abi": "0.3.0",
       "note": "Window, lifecycle, shutdown and time"
+    },
+    "0.1.1": {
+      "abi": "0.3.0",
+      "note": "The shared archive for Windows ships SDL3.dll"
     }
   }
 }

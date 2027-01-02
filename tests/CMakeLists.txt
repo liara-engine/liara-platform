@@ -56,3 +56,15 @@ if(NOT BUILD_SHARED_LIBS OR WIN32)
                 ENVIRONMENT "SDL_VIDEO_DRIVER=offscreen")
     endforeach()
 endif()
+
+# A Linux build has SDL inside liara_platform.so, and a static one leaves it to the consumer.
+if(WIN32 AND BUILD_SHARED_LIBS AND LIARA_PLATFORM_INSTALL)
+    add_test(NAME test_platform_install COMMAND "${CMAKE_COMMAND}"
+            "-DBUILD_DIR=${CMAKE_BINARY_DIR}"
+            "-DCONFIG=$<CONFIG>"
+            "-DBIN_DIR=${CMAKE_INSTALL_BINDIR}"
+            "-DMODULE=$<TARGET_FILE_NAME:liara_platform>"
+            "-DPREFIX=${CMAKE_CURRENT_BINARY_DIR}/install-check"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/check_install.cmake")
+    set_tests_properties(test_platform_install PROPERTIES LABELS "integration")
+endif()

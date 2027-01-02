@@ -117,6 +117,13 @@ if(LIARA_PLATFORM_INSTALL)
             ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT liara-platform-dev
     )
 
+    # SDL3.dll, without which the module cannot be loaded. A Linux build has SDL inside liara_platform.so.
+    if(WIN32 AND BUILD_SHARED_LIBS)
+        install(FILES $<TARGET_RUNTIME_DLLS:liara_platform>
+                DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT liara-platform-runtime
+        )
+    endif()
+
     install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/liara/platform"
             DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liara"
             COMPONENT liara-platform-dev
